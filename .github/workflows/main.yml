@@ -19,6 +19,7 @@ jobs:
         run: |
           for z in *.zip; do [ -e "$z" ] && unzip -o -q "$z"; done
           DIR=$(dirname "$(find . -name settings.gradle | head -n 1)")
+          sed -i 's#workers.dev/play#workers.dev#' "$DIR/app/src/main/java/com/seep/game/MainActivity.java"
           gradle -p "$DIR" assembleDebug
       - uses: actions/upload-artifact@v4
         with:
